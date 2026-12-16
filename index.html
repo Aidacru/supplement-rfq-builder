@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Prepare a dietary supplement request for quotation. Compare order sizes, packaging, timing and pricing on a common basis. Copy or download your RFQ in plain text.">
+  <title>Supplement RFQ Builder | Aidacru Buyer Tools</title>
+<link rel="canonical" href="https://aidacru.github.io/supplement-rfq-builder/">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to builder</a>
+<header>
+  <div class="wrap bar"><div class="brand">
+    <a class="wordmark" href="https://aidacru.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=buyer_tools&amp;utm_content=rfq_home" aria-label="Aidacru home">
+      <svg width="35" height="27" viewBox="0 0 35 27" aria-hidden="true"><path fill="#90c92b" d="M1 9C11 9 16 13 15 26 6 26 1 20 1 9Z"/><path fill="#459c12" d="M16 26C15 11 20 2 34 1 35 18 30 26 16 26Z"/></svg>Aidacru
+    </a>
+    <span>Buyer tools</span>
+  </div>
+  <a class="top-link" href="#notes">How to compare quotes <span aria-hidden="true">↓</span></a></div>
+</header>
+<main class="wrap" id="main">
+  <div class="intro">
+    <div><h1>Supplement RFQ builder</h1>
+    <p>Give each supplier the same brief so you can compare price, scope and timing.</p></div>
+    <a href="#brief" class="jump">See draft ↓</a>
+  </div>
+  <noscript>Enable JavaScript to build and export your brief. You can also use the buyer guide linked below.</noscript>
+  <div class="workspace">
+    <section class="editor card" aria-labelledby="spec-title">
+      <div class="section-head">
+        <h2 id="spec-title">Product details</h2>
+        <div class="actions"><button id="example" type="button">Load example</button><button id="clear" type="button">Clear</button></div>
+      </div>
+      <div class="fields" id="inputs">
+        <label>Product category<select id="category">
+          <option value="">Select category</option>
+          <option>Electrolyte blend</option><option>Multivitamin</option><option>Single vitamin</option>
+          <option>Mineral blend</option><option>Protein blend</option><option>Creatine</option>
+          <option>Botanical blend</option><option>Probiotic</option><option>Collagen</option>
+          <option>Other supplement</option>
+        </select></label>
+        <label>Product format<select id="format"><option value="">Select format</option>
+          <option>Powder</option><option>Gummies</option><option>Capsules</option><option>Tablets</option><option>Softgels</option><option>Liquid</option>
+        </select></label>
+        <label>Formula route<select id="route"><option value="">Choose a route</option>
+          <option>Stock formula</option><option>Modified stock formula</option><option>Custom development</option><option>Buyer specification</option>
+        </select></label>
+        <label>Sales market<select id="market"><option value="">Select a market</option>
+          <option>United States</option><option>Canada</option><option>Mexico</option><option>United Kingdom</option><option>European Union</option><option>Australia</option><option>New Zealand</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Singapore</option><option>Japan</option><option>South Korea</option><option>India</option><option>Brazil</option><option>South Africa</option><option>Other market</option>
+        </select></label>
+        <label>Retail packaging<select id="pack"><option value="">Select format first</option></select></label>
+        <label>Servings per pack<input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="e.g. 30" id="servings" aria-describedby="servings-hint">
+          <span class="hint" id="servings-hint"></span>
+        </label>
+        <label>First order <span class="unit">(packs)</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="e.g. 1000" id="count" aria-describedby="count-hint">
+          <span class="hint" id="count-hint"></span>
+        </label>
+        <label>Quote currency<select id="currency">
+          <option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>CNY</option>
+        </select></label>
+      </div>
+      <p class="pack-note">Count one finished retail unit as one pack. For a box of 15 single-serving sticks, enter 15 servings per pack.</p>
+      <div class="checks"><h3>Ask suppliers to include</h3>
+        <label><input type="checkbox" id="sample" checked> Sample fees and approval steps</label>
+        <label><input type="checkbox" id="testing" checked> Testing scope and available batch records</label>
+        <label><input type="checkbox" id="extra"> A second quote at double the volume</label>
+      </div>
+      <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>Built in your browser. Nothing is sent to a supplier.</div>
+    </section>
+    <section class="preview card" id="brief" aria-labelledby="brief-title">
+      <div class="section-head"><h2 id="brief-title">Your RFQ draft</h2><span id="score"></span></div>
+      <progress aria-label="Fields completed" max="8" value="1" id="progress"></progress>
+      <p id="warning" aria-live="polite"></p>
+      <div class="paper">
+        <div class="sheet-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6m-6 4h6"/></svg>Request for quotation</div>
+        <div id="paper-text"></div>
+      </div>
+      <div class="exports">
+        <button type="button" class="primary" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>Copy brief</button>
+        <button type="button" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download TXT</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+  <section id="notes" aria-labelledby="learn">
+    <h2 id="learn">Before comparing quotes</h2>
+    <div class="tips">
+      <div><h3>01 &nbsp; Check the serving</h3><p>Match the ingredient form, amount per serving and servings per pack. A bottle count alone can hide a difference in price per serving.</p></div>
+      <div><h3>02 &nbsp; Separate one-time costs</h3><p>Ask which tooling, artwork and development costs apply only to the first run. Calculate first-order and reorder costs separately.</p></div>
+      <div><h3>03 &nbsp; Use the same destination</h3><p>Confirm the named delivery point and who covers insurance, freight and duties before comparing landed costs.</p></div>
+    </div>
+    <a href="https://aidacru.com/resources/how-to-compare-supplement-manufacturers-with-one-rfq/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=buyer_tools&amp;utm_content=rfq_guide">Read the Aidacru guide to comparing supplier quotes <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="wrap"><span>Aidacru · Buyer tools</span><span>Supplement sourcing worksheet</span></footer>
+</body>
+</html>
